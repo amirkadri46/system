@@ -7,7 +7,8 @@ export const THEME = {
     textSecondary: 'text-slate-400',
     hover: 'hover:bg-slate-800',
     line: '#475569',
-    accent: 'bg-slate-800'
+    accent: 'bg-slate-800',
+    canvas: '#636363'
   },
   light: {
     bg: 'bg-gray-50',
@@ -17,7 +18,8 @@ export const THEME = {
     textSecondary: 'text-gray-600',
     hover: 'hover:bg-gray-100',
     line: '#CBD5E1',
-    accent: 'bg-gray-100'
+    accent: 'bg-gray-100',
+    canvas: '#636363'
   }
 };
 

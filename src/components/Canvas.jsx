@@ -19,10 +19,11 @@ const Canvas = React.forwardRef(({
         node.children.forEach(childId => {
           const child = nodes[childId];
           if (child) {
+            // Calculate connection points with proper zoom scaling
             const x1 = node.x * zoom + offset.x;
-            const y1 = (node.y + 40) * zoom + offset.y;
+            const y1 = (node.y + 40) * zoom + offset.y; // Bottom of parent node
             const x2 = child.x * zoom + offset.x;
-            const y2 = (child.y - 20) * zoom + offset.y;
+            const y2 = (child.y - 40) * zoom + offset.y; // Top of child node
 
             // Smooth curved connection
             const midY = (y1 + y2) / 2;
@@ -57,7 +58,10 @@ const Canvas = React.forwardRef(({
       onMouseMove={onMouseMove}
       onMouseUp={onMouseUp}
       onClick={onClick}
-      style={{ willChange: 'transform' }}
+      style={{ 
+        willChange: 'transform',
+        backgroundColor: theme.canvas
+      }}
     >
       <svg 
         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -70,7 +74,7 @@ const Canvas = React.forwardRef(({
             height="50"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="1" cy="1" r="1" fill={theme.line} opacity="0.15" />
+            <circle cx="1" cy="1" r="1" fill="#888888" opacity="0.3" />
           </pattern>
           <filter id="glow">
             <feGaussianBlur stdDeviation="2" result="coloredBlur"/>

@@ -63,20 +63,40 @@ export const duplicateNode = (nodes, setNodes, nodeId) => {
   const node = nodes[nodeId];
   if (!node) return null;
 
-  const newId = `node-${Date.now()}`;
-  const newNode = {
-    ...node,
-    id: newId,
-    title: `${node.title} (Copy)`,
-    x: node.x + 50,
-    y: node.y + 50,
-    children: []
+  const newNodes = { ...nodes };
+  const duplicatedIdsMap = new Map(); // Map original ID to new duplicated ID
+
+  const recursiveDuplicate = (originalId, parentNewId = null) => {
+    const originalNode = newNodes[originalId];
+    if (!originalNode) return;
+
+    const newId = `node-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    duplicatedIdsMap.set(originalId, newId);
+
+    const duplicatedNode = {
+      ...originalNode,
+      id: newId,
+      title: originalNode.title.includes('(Copy)') ? originalNode.title : `${originalNode.title} (Copy)`,
+      x: originalNode.x + 50, // Offset for visibility
+      y: originalNode.y + 50,
+      children: [] // Will be populated by recursive calls
+    };
+
+    newNodes[newId] = duplicatedNode;
+
+    if (parentNewId) {
+      newNodes[parentNewId].children.push(newId);
+    }
+
+    // Recursively duplicate children
+    if (originalNode.children && originalNode.children.length > 0) {
+      originalNode.children.forEach(childId => {
+        recursiveDuplicate(childId, newId);
+      });
+    }
   };
 
-  setNodes(prev => ({
-    ...prev,
-    [newId]: newNode
-  }));
-
-  return newId;
+  recursiveDuplicate(nodeId);
+  setNodes(newNodes);
+  return duplicatedIdsMap.get(nodeId); // Return the new ID of the duplicated root
 };

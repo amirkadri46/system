@@ -11,6 +11,7 @@ export const useNodeDrag = (setNodes, zoom, offset, canvasRef) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
 
+    // Calculate the mouse offset from the node center
     const nodeScreenX = node.x * zoom + offset.x;
     const nodeScreenY = node.y * zoom + offset.y;
     
@@ -50,12 +51,18 @@ export const useNodeDrag = (setNodes, zoom, offset, canvasRef) => {
     });
   }, [draggedNode, zoom, offset, setNodes, canvasRef]);
 
-  const handleNodeDragEnd = useCallback(() => {
+  const handleNodeDragEnd = useCallback((pushToHistory) => {
     if (rafId.current) {
       cancelAnimationFrame(rafId.current);
     }
+    
+    // Push the final state to history for undo functionality
+    if (draggedNode && pushToHistory) {
+      pushToHistory();
+    }
+    
     setDraggedNode(null);
-  }, []);
+  }, [draggedNode]);
 
   return {
     draggedNode,

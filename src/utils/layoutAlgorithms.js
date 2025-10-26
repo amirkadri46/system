@@ -1,6 +1,8 @@
 export const layoutTree = (nodes, setNodes, rootId = 'root') => {
+  const updatedNodes = { ...nodes }; // Create a mutable copy
+
   const layout = (nodeId, level = 0, index = 0, siblingsCount = 1) => {
-    const node = nodes[nodeId];
+    const node = updatedNodes[nodeId];
     if (!node) return;
 
     const baseX = 650;
@@ -10,14 +12,12 @@ export const layoutTree = (nodes, setNodes, rootId = 'root') => {
     const totalWidth = (siblingsCount - 1) * siblingGap;
     const startX = baseX - totalWidth / 2;
 
-    setNodes(prev => ({
-      ...prev,
-      [nodeId]: {
-        ...prev[nodeId],
-        x: startX + index * siblingGap,
-        y: baseY + level * levelGap
-      }
-    }));
+    // Update the mutable copy directly
+    updatedNodes[nodeId] = {
+      ...node,
+      x: startX + index * siblingGap,
+      y: baseY + level * levelGap
+    };
 
     if (node.children) {
       node.children.forEach((childId, idx) => {
@@ -27,11 +27,14 @@ export const layoutTree = (nodes, setNodes, rootId = 'root') => {
   };
 
   layout(rootId);
+  setNodes(updatedNodes); // Single setNodes call
 };
 
 export const layoutHorizontal = (nodes, setNodes, rootId = 'root') => {
+  const updatedNodes = { ...nodes };
+
   const layout = (nodeId, level = 0, index = 0, siblingsCount = 1) => {
-    const node = nodes[nodeId];
+    const node = updatedNodes[nodeId];
     if (!node) return;
 
     const baseX = 150;
@@ -41,14 +44,11 @@ export const layoutHorizontal = (nodes, setNodes, rootId = 'root') => {
     const totalHeight = (siblingsCount - 1) * siblingGap;
     const startY = baseY - totalHeight / 2;
 
-    setNodes(prev => ({
-      ...prev,
-      [nodeId]: {
-        ...prev[nodeId],
-        x: baseX + level * levelGap,
-        y: startY + index * siblingGap
-      }
-    }));
+    updatedNodes[nodeId] = {
+      ...node,
+      x: baseX + level * levelGap,
+      y: startY + index * siblingGap
+    };
 
     if (node.children) {
       node.children.forEach((childId, idx) => {
@@ -58,11 +58,14 @@ export const layoutHorizontal = (nodes, setNodes, rootId = 'root') => {
   };
 
   layout(rootId);
+  setNodes(updatedNodes);
 };
 
 export const layoutRadial = (nodes, setNodes, rootId = 'root') => {
+  const updatedNodes = { ...nodes };
+
   const layout = (nodeId, level = 0, angleStart = 0, angleEnd = 360) => {
-    const node = nodes[nodeId];
+    const node = updatedNodes[nodeId];
     if (!node) return;
 
     const centerX = 700;
@@ -70,20 +73,14 @@ export const layoutRadial = (nodes, setNodes, rootId = 'root') => {
     const radius = 200 + level * 200;
 
     if (level === 0) {
-      setNodes(prev => ({
-        ...prev,
-        [nodeId]: { ...prev[nodeId], x: centerX, y: centerY }
-      }));
+      updatedNodes[nodeId] = { ...node, x: centerX, y: centerY };
     } else {
       const angle = (angleStart + angleEnd) / 2;
       const rad = (angle * Math.PI) / 180;
       const x = centerX + radius * Math.cos(rad);
       const y = centerY + radius * Math.sin(rad);
 
-      setNodes(prev => ({
-        ...prev,
-        [nodeId]: { ...prev[nodeId], x, y }
-      }));
+      updatedNodes[nodeId] = { ...node, x, y };
     }
 
     if (node.children && node.children.length > 0) {
@@ -97,9 +94,11 @@ export const layoutRadial = (nodes, setNodes, rootId = 'root') => {
   };
 
   layout(rootId);
+  setNodes(updatedNodes);
 };
 
 export const layoutGrid = (nodes, setNodes) => {
+  const updatedNodes = { ...nodes };
   const nodeIds = Object.keys(nodes);
   const cols = Math.ceil(Math.sqrt(nodeIds.length));
   const spacing = 300;
@@ -110,13 +109,12 @@ export const layoutGrid = (nodes, setNodes) => {
     const row = Math.floor(index / cols);
     const col = index % cols;
 
-    setNodes(prev => ({
-      ...prev,
-      [nodeId]: {
-        ...prev[nodeId],
-        x: startX + col * spacing,
-        y: startY + row * spacing
-      }
-    }));
+    updatedNodes[nodeId] = {
+      ...updatedNodes[nodeId],
+      x: startX + col * spacing,
+      y: startY + row * spacing
+    };
   });
+
+  setNodes(updatedNodes);
 };

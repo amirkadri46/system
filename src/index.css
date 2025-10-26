@@ -95,3 +95,98 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .toolbar-responsive {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .toolbar-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .search-bar-responsive {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .node-responsive {
+    width: 200px !important;
+    font-size: 0.875rem;
+  }
+  
+  .toolbar-title {
+    font-size: 1.25rem;
+  }
+  
+  .status-bar-responsive {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .node-responsive {
+    width: 180px !important;
+    font-size: 0.75rem;
+  }
+  
+  .toolbar-controls button {
+    padding: 0.5rem;
+  }
+  
+  .toolbar-controls span {
+    display: none;
+  }
+}
+
+/* Split screen optimization */
+@media (max-width: 1200px) and (min-width: 800px) {
+  .split-screen-optimized {
+    padding: 0.5rem;
+  }
+  
+  .split-screen-toolbar {
+    padding: 0.75rem 1rem;
+  }
+  
+  .split-screen-node {
+    width: 220px !important;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .high-dpi-optimized {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Text wrapping utilities */
+.text-wrap {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Node content container */
+.node-content {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.node-description {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}

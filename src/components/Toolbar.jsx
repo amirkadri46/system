@@ -1,4 +1,5 @@
 import React from 'react';
+import SearchBar from './SearchBar';
 import {
   LayoutGrid,
   LayoutList,
@@ -11,7 +12,10 @@ import {
   Download,
   Upload,
   Grid3x3,
-  Maximize
+  Maximize,
+  Undo,
+  Redo,
+  Sparkles
 } from 'lucide-react';
 
 const Toolbar = ({
@@ -20,6 +24,9 @@ const Toolbar = ({
   layout,
   zoom,
   isSaving,
+  nodes,
+  canUndo,
+  canRedo,
   onLayoutChange,
   onZoomIn,
   onZoomOut,
@@ -27,7 +34,11 @@ const Toolbar = ({
   onReset,
   onExport,
   onImport,
-  onFitToScreen
+  onFitToScreen,
+  onUndo,
+  onRedo,
+  onNodeSelect,
+  onOpenAI
 }) => {
   return (
     <div className={`${theme.cardBg} ${theme.border} border-b px-6 py-4 flex items-center justify-between transition-colors backdrop-blur-xl bg-opacity-95`}
@@ -90,6 +101,15 @@ const Toolbar = ({
           </button>
         </div>
 
+        {/* Search Bar */}
+        <SearchBar
+          nodes={nodes}
+          theme={theme}
+          darkMode={darkMode}
+          onNodeSelect={onNodeSelect}
+          className="w-80"
+        />
+
         {/* Auto-save indicator */}
         <div className="flex items-center min-w-[120px]">
           {isSaving ? (
@@ -145,6 +165,42 @@ const Toolbar = ({
           title="Reset Layout"
         >
           <RotateCcw size={20} className={theme.text} />
+        </button>
+
+        <button
+          onClick={onUndo}
+          disabled={!canUndo}
+          className={`p-2.5 rounded-xl transition-all border ${theme.border} hover:scale-110 ${
+            canUndo 
+              ? `${theme.cardBg} ${theme.hover}` 
+              : 'opacity-50 cursor-not-allowed bg-gray-200'
+          }`}
+          title="Undo"
+        >
+          <Undo size={20} className={canUndo ? theme.text : 'text-gray-400'} />
+        </button>
+
+        <button
+          onClick={onRedo}
+          disabled={!canRedo}
+          className={`p-2.5 rounded-xl transition-all border ${theme.border} hover:scale-110 ${
+            canRedo 
+              ? `${theme.cardBg} ${theme.hover}` 
+              : 'opacity-50 cursor-not-allowed bg-gray-200'
+          }`}
+          title="Redo"
+        >
+          <Redo size={20} className={canRedo ? theme.text : 'text-gray-400'} />
+        </button>
+
+        <div className={`w-px h-8 ${theme.border} bg-current opacity-20`}></div>
+
+        <button
+          onClick={onOpenAI}
+          className={`p-2.5 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl transition-all border border-purple-500 hover:scale-110 shadow-lg`}
+          title="AI Assistant"
+        >
+          <Sparkles size={20} />
         </button>
 
         <div className={`w-px h-8 ${theme.border} bg-current opacity-20`}></div>
